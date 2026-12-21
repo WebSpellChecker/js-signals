@@ -12,7 +12,7 @@ module.exports = function (grunt) {
         },
         copy: {
             main: {
-                src: props.dir.src + '/wrapper.js', 
+                src: props.dir.src + '/wrapper.js',
                 dest: props.dir.dist + '/' + props.names.dist
             }
         },
@@ -56,6 +56,7 @@ module.exports = function (grunt) {
                 closurePath: 'build/closure-compiler',
                 js: props.dir.dist + '/' + props.names.dist,
                 jsOutputFile: props.dir.dist + '/' + props.names.dist_min,
+                maxBuffer: 10000,
                 options: {
                     compilation_level: 'SIMPLE_OPTIMIZATIONS',
                     externs: [
@@ -78,7 +79,7 @@ module.exports = function (grunt) {
             }
         }
     });
-    
+
     grunt.loadNpmTasks('grunt-build-number');
     grunt.loadNpmTasks('grunt-contrib-clean');
     grunt.loadNpmTasks('grunt-contrib-copy');
@@ -110,5 +111,5 @@ module.exports = function (grunt) {
 
     grunt.registerTask('build', ['compile', 'jshint', 'minify', 'build-done']);
     grunt.registerTask('deploy', ['build', 'jsdoc']);
-    
+
 };
